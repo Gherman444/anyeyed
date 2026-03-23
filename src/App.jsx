@@ -1,24 +1,33 @@
+import { lazy, Suspense } from 'react';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
-import ScrollToTop from './ScrollToTop.jsx';
-import AbuEyad from './abuayad.jsx';
-import Process from './Process.jsx';
-import Visionaries from './Visionaries.jsx';
-import { LanguageProvider } from './LanguageContext.jsx';
+import { LanguageProvider } from './context/LanguageContext';
+import Layout from './components/Layout';
+import PageLoader from './components/PageLoader';
+import ErrorBoundary from './components/ErrorBoundary';
+
+const Home = lazy(() => import('./pages/Home'));
+const Process = lazy(() => import('./pages/Process'));
+const Visionaries = lazy(() => import('./pages/Visionaries'));
+const NotFound = lazy(() => import('./pages/NotFound'));
 
 function App() {
   return (
-    <LanguageProvider>
-      <BrowserRouter>
-        <ScrollToTop />
-        <div className="min-h-screen">
-          <Routes>
-            <Route path="/" element={<AbuEyad />} />
-            <Route path="/process" element={<Process />} />
-            <Route path="/visionaries" element={<Visionaries />} />
-          </Routes>
-        </div>
-      </BrowserRouter>
-    </LanguageProvider>
+    <ErrorBoundary>
+      <LanguageProvider>
+        <BrowserRouter>
+          <Layout>
+            <Suspense fallback={<PageLoader />}>
+              <Routes>
+                <Route path="/" element={<Home />} />
+                <Route path="/process" element={<Process />} />
+                <Route path="/visionaries" element={<Visionaries />} />
+                <Route path="*" element={<NotFound />} />
+              </Routes>
+            </Suspense>
+          </Layout>
+        </BrowserRouter>
+      </LanguageProvider>
+    </ErrorBoundary>
   );
 }
 

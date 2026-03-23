@@ -14,59 +14,142 @@
   --color-on-surface-variant: #c4c7c7;
   --color-neutral-900: #171717;
 
+  --color-bg-base: #0e0e0e;
+  --color-bg-surface: #111111;
+  --color-bg-elevated: #1a1a1a;
+  --color-bg-overlay: #222222;
+
   --font-headline: 'Space Grotesk', sans-serif;
   --font-body: 'Manrope', sans-serif;
   --font-label: 'Inter', sans-serif;
 }
 
+/* RTL / LTR font handling */
+html[dir="rtl"] body {
+  font-family: 'Cairo', 'Tajawal', system-ui, sans-serif;
+}
+html[dir="ltr"] body {
+  font-family: 'Manrope', 'Inter', system-ui, sans-serif;
+}
+
 body {
-  background-color: var(--color-surface-container-lowest);
+  background-color: var(--color-bg-base);
   color: var(--color-on-surface);
-  font-family: var(--font-body);
   overflow-x: hidden;
 }
 
+/* Custom cursor only on fine pointer devices */
+@media (pointer: fine) {
+  .pointer-fine\:cursor-none {
+    cursor: none;
+  }
+}
+
+/* Focus visible styles */
+:focus-visible {
+  outline: 2px solid #FFCC00;
+  outline-offset: 2px;
+}
+
+/* Gold gradient text */
 .gold-gradient-text {
   background: linear-gradient(135deg, #e9c400 0%, #f7bd48 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
+/* Architectural grid background */
 .architectural-grid {
   background-image: radial-gradient(circle, #444748 1px, transparent 1px);
   background-size: 40px 40px;
   opacity: 0.05;
 }
 
-.comparison-slider {
+/* Material Symbols */
+.material-symbols-outlined {
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+
+/* Glimmer animation (hero badge) */
+@keyframes customGlimmer {
+  0% { background-position: 200% center; }
+  100% { background-position: -200% center; }
+}
+.animate-glimmer {
+  background: linear-gradient(90deg, #FFCC00, #FFF, #FFCC00);
+  background-size: 200% auto;
+  color: transparent;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: customGlimmer 4s linear infinite;
+}
+
+/* Hover shimmer border (why us cards) */
+.hover-shimmer-border {
+  transition: all 0.5s ease;
+}
+.hover-shimmer-border:hover {
+  border-top-color: #FFCC00;
+  box-shadow: inset 0 20px 40px -20px rgba(255,204,0,0.15);
+}
+
+/* Shimmer card (visionaries cards) */
+.shimmer-card {
   position: relative;
-  width: 100%;
-  height: 600px;
-  overflow: hidden;
+}
+.shimmer-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 2px;
+  border-radius: inherit;
+  background: linear-gradient(to right, transparent, transparent);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  transition: background 1s ease;
+}
+.shimmer-card:hover::before {
+  background: linear-gradient(90deg, transparent, #FFCC00, transparent);
+  background-size: 200% auto;
+  animation: shimmer 2s linear infinite;
+}
+@keyframes shimmer {
+  to { background-position: 200% center; }
 }
 
-.before-after-handle {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 50%;
-  width: 2px;
-  background: var(--color-primary);
-  z-index: 10;
+/* CSS-based star drift animation */
+@keyframes starDrift {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(var(--drift-x), var(--drift-y)); }
+}
+.star-drift {
+  animation: starDrift var(--drift-duration) ease-in-out infinite;
 }
 
-.before-after-handle::after {
-  content: '↔';
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: 40px;
-  height: 40px;
-  background: var(--color-primary);
-  color: var(--color-on-primary);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-weight: bold;
+/* CSS-based particle rise animation */
+@keyframes particleRise {
+  0% { transform: translateY(0); opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { transform: translateY(-1000%); opacity: 0; }
+}
+.particle-rise {
+  animation: particleRise var(--rise-duration) linear infinite;
+}
+
+/* Page loader animation */
+@keyframes loader {
+  0% { width: 0; margin-left: 0; }
+  50% { width: 100%; margin-left: 0; }
+  100% { width: 0; margin-left: 100%; }
+}
+
+/* Prefers reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

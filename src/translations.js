@@ -139,9 +139,8 @@ export const t = {
     // Extra specific abuayad additions
     whatsapp: 'تواصل معنا عبر واتساب',
     btn_start: 'ابدأ الآن',
-    hero_stat1: 'مشروع منجز',
-    hero_stat2: 'متر مربع+',
-    hero_stat3: 'سنوات خبرة',
+    hero_stat_projects: 'مشاريع مُنجزة',
+    hero_stat_awards: 'جوائز',
     timeline_title: 'المسار',
     timeline_subtitle: 'خطوات التحول',
     step1_short: 'الفحص والتقييم',
@@ -152,20 +151,51 @@ export const t = {
     step3_short_desc: 'فريقنا يطبق التحول بأعلى معايير الجودة والمواد الفاخرة',
     step4_short: 'التسليم والضمان',
     step4_short_desc: 'نسلم مشروعك مكتملاً مع ضمان شامل على جميع الأعمال',
-    stats_banner1: 'مشروع منجز',
-    stats_banner2: 'سنة ضمان',
-    stats_banner3: 'مواد ممتازة',
+
+    // Stats banner
+    stat_value_increase: 'زيادة القيمة السوقية',
+    stat_avg_time: 'متوسط وقت التنفيذ',
+    stat_projects_done: 'مشروع منجز',
+    stat_satisfaction: 'رضا العملاء',
+
+    // Why Us (updated to match hardcoded content)
     why_us_label: 'المعيار الذهبي',
     why_us_title: 'لماذا تختار أبو إياد',
-    why1_title: 'خبرة غير مسبوقة',
-    why1_desc: 'أكثر من عقدين من تصميم وتنفيذ الواجهات المعمارية الفاخرة المعقدة',
-    why2_title: 'عقود شفافة',
-    why2_desc: 'لا توجد تكاليف خفية. يتم توثيق كل مادة ومرحلة بوضوح لضمان راحة بالك',
-    why3_title: 'تكامل المواد',
-    why3_desc: 'نستخدم أفضل الموردين للرخام، والخشب، والمعادن لضمان جودة تدوم طويلاً',
+    why1_title: 'لا دفع مسبق',
+    why1_desc: 'ندفع من جيبنا حتى تشوف النتيجة وترضى',
+    why2_title: 'ضمان 5 سنوات',
+    why2_desc: 'كل مشروع مضمون ضد العيوب والتقشر لمدة 5 سنوات كاملة',
+    why3_title: 'تصميم حصري',
+    why3_desc: 'كل واجهة نصممها خصيصاً لك — لا قوالب جاهزة، لا تكرار',
+
+    // Testimonials
     testimonial1: 'تفاصيل مذهلة وتحول جذري في واجهة الفيلا. الاحترافية والدقة في توزيع الإضاءة الذكية والرخام أضافت هوية فريدة للمكان.',
+    testimonial1_name: 'وليد السعود',
+    testimonial1_location: 'فيلا خاصة، الرياض',
     testimonial2: 'أفضل قرار اتخذناه كان تجديد واجهة المبنى التجاري مع أبو إياد. المواد المستخدمة تعكس الفخامة والحداثة بشكل لا يُضاهى.',
+    testimonial2_name: 'خالد عبدالعزيز',
+    testimonial2_location: 'مجمع تجاري، جدة',
     testimonial3: 'التزام تام بالمواعيد ورؤية معمارية مذهلة. حولوا واجهة قديمة إلى تحفة فنية تلفت أنظار الجميع.',
+    testimonial3_name: 'سارة منصور',
+    testimonial3_location: 'بوتيك فاخر، دبي',
+
+    // Project cards
+    project1_title: 'فيلا الأوبسيديان',
+    project1_location: 'دبي، الإمارات | معدن وزجاج',
+    project2_title: 'أبراج ترافرتين',
+    project2_location: 'الرياض، السعودية | حجر طبيعي',
+    project3_title: 'لومينارا',
+    project3_location: 'أبوظبي، الإمارات | إضاءة متكاملة',
+
+    // Contact form options
+    option_villa: 'فيلا',
+    option_building: 'عمارة',
+    option_commercial: 'واجهة تجارية',
+    contact_sending: 'جاري الإرسال...',
+
+    // Engineer
+    engineer_name: 'م. أحمد',
+    engineer_bio: 'متخصص في التصميم البارامتري وهندسة الزجاج الهيكلي للواجهات الهندسية المعقدة.',
   },
   en: {
     // Navbar
@@ -307,9 +337,8 @@ export const t = {
     // Extra specific abuayad additions
     whatsapp: 'Contact Us on WhatsApp',
     btn_start: 'Start Now',
-    hero_stat1: 'Projects Done',
-    hero_stat2: 'SQM+',
-    hero_stat3: 'Years Exp',
+    hero_stat_projects: 'Secured Projects',
+    hero_stat_awards: 'Awards Won',
     timeline_title: 'THE PATH',
     timeline_subtitle: 'Transformation Steps',
     step1_short: 'Inspection & Assessment',
@@ -320,19 +349,50 @@ export const t = {
     step3_short_desc: 'Our team implements the remodel with the highest standards and premium materials.',
     step4_short: 'Delivery & Warranty',
     step4_short_desc: 'Handover complete with a comprehensive warranty on all works.',
-    stats_banner1: 'Turnkey Projects',
-    stats_banner2: 'Years Warranty',
-    stats_banner3: 'Premium Materials',
+
+    // Stats banner
+    stat_value_increase: 'Market Value Increase',
+    stat_avg_time: 'Avg Execution Time',
+    stat_projects_done: 'Projects Done',
+    stat_satisfaction: 'Client Satisfaction',
+
+    // Why Us (updated to match hardcoded content)
     why_us_label: 'THE GOLD STANDARD',
     why_us_title: 'Why Choose Abu Eyad',
-    why1_title: 'Unparalleled Experience',
-    why1_desc: 'Over two decades of designing and executing complex luxury architectural facades.',
-    why2_title: 'Transparent Contracts',
-    why2_desc: 'No hidden costs. Every material and phase is clearly documented to ensure your peace of mind.',
-    why3_title: 'Material Integrity',
-    why3_desc: 'We source from top suppliers of premium stone, engineered wood, and metal to ensure longevity.',
+    why1_title: 'No Upfront Payment',
+    why1_desc: 'We invest upfront until you see the result and are satisfied.',
+    why2_title: '5-Year Warranty',
+    why2_desc: 'Every project is guaranteed against defects and peeling for a full 5 years.',
+    why3_title: 'Exclusive Design',
+    why3_desc: 'Every facade is custom-designed for you — no templates, no repetition.',
+
+    // Testimonials
     testimonial1: 'Incredible detail and radical transformation. The smart lighting and marble distribution added a unique identity.',
+    testimonial1_name: 'Waleed Al-Saud',
+    testimonial1_location: 'Private Villa, Riyadh',
     testimonial2: 'The best decision was renovating our commercial building with Abu Eyad. Unmatched modern luxury.',
+    testimonial2_name: 'Khalid Abdulaziz',
+    testimonial2_location: 'Commercial Complex, Jeddah',
     testimonial3: 'Strict adherence to deadlines and stunning architectural vision. Transformed an old facade into a masterpiece.',
+    testimonial3_name: 'Sarah Mansour',
+    testimonial3_location: 'Elite Boutique, Dubai',
+
+    // Project cards
+    project1_title: 'The Obsidian Villa',
+    project1_location: 'Dubai, UAE | Metal & Glass',
+    project2_title: 'Travertine Heights',
+    project2_location: 'Riyadh, KSA | Natural Stone',
+    project3_title: 'The Luminara',
+    project3_location: 'Abu Dhabi, UAE | Integrated Lighting',
+
+    // Contact form options
+    option_villa: 'Villa',
+    option_building: 'Building',
+    option_commercial: 'Commercial Facade',
+    contact_sending: 'Sending...',
+
+    // Engineer
+    engineer_name: 'Eng. Ahmed',
+    engineer_bio: 'Specialist in parametric design and structural glass engineering for complex geometric facades.',
   }
 };
